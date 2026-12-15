@@ -6,9 +6,9 @@ run-name: Build Pleroma ${{ inputs.pleroma_tag }} OTP arm64
   workflow_dispatch:
     inputs:
       pleroma_tag:
-        description: Upstream Pleroma git tag to build, for example v2.10.2
+        description: Upstream Pleroma git tag to build
         required: true
-        default: v2.10.2
+        default: v2.12.0
         type: string
 
 permissions:
@@ -20,7 +20,7 @@ concurrency:
 
 env:
   UPSTREAM_REPO: https://git.pleroma.social/pleroma/pleroma.git
-  BUILD_IMAGE: docker.io/hexpm/elixir-arm64:1.17.3-erlang-27.3.4.2-ubuntu-noble-20250716
+  BUILD_IMAGE: &build_image docker.io/hexpm/elixir:1.17.3-erlang-27.3.4.17-ubuntu-noble-20260810
   RELEASE_TAG: pleroma-otp-${{ inputs.pleroma_tag }}-arm64-run-${{ github.run_id }}-attempt-${{ github.run_attempt }}
   VERSIONED_TARBALL: pleroma-otp-${{ inputs.pleroma_tag }}-arm64.tar.gz
   MIX_ENV: prod
@@ -33,7 +33,7 @@ jobs:
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 90
     container:
-      image: docker.io/hexpm/elixir-arm64:1.17.3-erlang-27.3.4.2-ubuntu-noble-20250716
+      image: *build_image
 
     defaults:
       run:

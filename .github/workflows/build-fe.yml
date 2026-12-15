@@ -6,9 +6,9 @@ run-name: Build Pleroma FE ${{ inputs.pleroma_fe_ref }}
   workflow_dispatch:
     inputs:
       pleroma_fe_ref:
-        description: Upstream Pleroma FE git ref to build, for example develop
+        description: Upstream Pleroma FE tag, branch, or commit to build
         required: true
-        default: develop
+        default: '2.11.5'
         type: string
 
 permissions:
